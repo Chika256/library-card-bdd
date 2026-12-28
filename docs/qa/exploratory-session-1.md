@@ -51,4 +51,4 @@ All three are in the [defect log](defect-log.md).
 
 ## Next session
 
-Repeat the error and confirmation journeys with a screen reader (NVDA with Firefox or Chrome), which the automated checks cannot replace.
+Repeat the error and confirmation journeys with a screen reader (NVDA with Firefox or Chrome), which the automated checks cannot replace. Done in [screen reader session 1](screen-reader-session-1.md).

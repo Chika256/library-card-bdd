@@ -22,12 +22,13 @@ npx playwright test --grep @story-3
 | [#4 Keyboard or screen reader](https://github.com/Chika256/library-card-bdd/issues/4) | AC1: no detectable accessibility failures | The form, error page and confirmation page have no detectable accessibility failures | None |
 | | AC2: I am taken to my errors | Focus moves to the error summary | None |
 | | AC3: errors link to their fields | Each error links to its field, one example per field | None |
+| | Added by defect #11: every date box gives the reason | Every date of birth box says what is wrong | None |
 | | AC4: the form works without a mouse | Applying with only a keyboard | None |
 
 ## Gaps
 
 | Gap | Why | What would close it |
 |---|---|---|
-| Nobody has listened to the form with a screen reader | Automated checks find only some accessibility problems | A manual session with NVDA and VoiceOver |
-| Only the Day box is linked to the date of birth error | The error link goes to Day, but Month or Year may be the one that is wrong | Name the part that is wrong and link to it, as GOV.UK does |
+| Only NVDA with Chrome has been tried, using a script | Other screen readers behave differently, and a script cannot judge how easy the form is to use. See [screen reader session 1](screen-reader-session-1.md) | A session with someone who uses a screen reader, and one with VoiceOver |
+| The date of birth error does not say which part is wrong | The error link always goes to Day, but Month or Year may be the one that is wrong | Name the part that is wrong and link to it, as GOV.UK does |
 | The form needs JavaScript | Accepted in the [design review](design-review.md) | Repeat the checks on a server |

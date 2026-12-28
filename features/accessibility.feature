@@ -44,6 +44,14 @@ Feature: Use the form with a keyboard or a screen reader
       | Enter your postcode      | Postcode      |
       | Enter your date of birth | Day           |
 
+  @bug-11
+  Scenario: Every date of birth box says what is wrong
+    When I submit the application
+    Then the "Date of birth" group is described by "For example, 27 3 1998"
+    And the "Day" field is described by the error "Enter your date of birth"
+    And the "Month" field is described by the error "Enter your date of birth"
+    And the "Year" field is described by the error "Enter your date of birth"
+
   Scenario: Applying with only a keyboard
     When I press Tab and type "Chika Edaki" in the "Full name" field
     And I press Tab and type "chika@example.com" in the "Email address" field

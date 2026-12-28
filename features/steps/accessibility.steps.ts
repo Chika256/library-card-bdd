@@ -37,6 +37,10 @@ Then('the {string} field has keyboard focus', async ({ page }, label: string) =>
   await expect(page.getByLabel(label)).toBeFocused();
 });
 
+Then('the {string} group is described by {string}', async ({ page }, name: string, description: string) => {
+  await expect(page.getByRole('group', { name })).toHaveAccessibleDescription(description);
+});
+
 Then('the {string} field is described by the error {string}', async ({ page }, label: string, message: string) => {
   await expect(page.getByLabel(label)).toHaveAccessibleDescription(new RegExp(message));
 });

@@ -39,14 +39,14 @@
           <input id="postcode" class="input-short" name="postcode" type="text" autocomplete="postal-code">
         </div>
 
-        <fieldset class="field">
+        <fieldset class="field" aria-describedby="dob-hint">
           <legend>Date of birth</legend>
           <div class="hint" id="dob-hint">For example, 27 3 1998</div>
           <p id="dob-error" class="error-message" hidden></p>
           <div class="date-parts">
             <div>
               <label for="dob-day">Day</label>
-              <input id="dob-day" class="input-2" name="dobDay" type="text" inputmode="numeric" autocomplete="bday-day" aria-describedby="dob-hint">
+              <input id="dob-day" class="input-2" name="dobDay" type="text" inputmode="numeric" autocomplete="bday-day">
             </div>
             <div>
               <label for="dob-month">Month</label>
