@@ -11,22 +11,25 @@ Feature: Apply for a library card
     When I enter "Chika Edaki" as my full name
     And I enter "chika@example.com" as my email address
     And I enter "IG8 7AD" as my postcode
+    And I enter a date of birth for someone aged 25
     And I submit the application
     Then I see the confirmation page
     And I get a reference number starting with "LIB-"
 
-  @story-2
+  @story-2 @story-3
   Scenario: Submitting an empty form
     When I submit the application
     Then I see the error "Enter your full name"
     And I see the error "Enter your email address"
     And I see the error "Enter your postcode"
+    And I see the error "Enter your date of birth"
 
   @story-2
   Scenario Outline: Rejecting invalid details
     When I enter "Chika Edaki" as my full name
     And I enter "<email>" as my email address
     And I enter "<postcode>" as my postcode
+    And I enter a date of birth for someone aged 25
     And I submit the application
     Then I see the error "<error>"
     And I do not see the confirmation page
@@ -35,3 +38,42 @@ Feature: Apply for a library card
       | email             | postcode | error                                        |
       | not-an-email      | IG8 7AD  | Enter an email address in the correct format |
       | chika@example.com | 12345    | Enter a real UK postcode                     |
+
+  @story-3
+  Scenario: Rejecting applicants under 16
+    When I enter "Chika Edaki" as my full name
+    And I enter "chika@example.com" as my email address
+    And I enter "IG8 7AD" as my postcode
+    And I enter a date of birth for someone aged 15
+    And I submit the application
+    Then I see the error "You must be 16 or over to apply"
+    And I do not see the confirmation page
+
+  @story-3
+  Scenario: Accepting someone on their 16th birthday
+    When I enter "Chika Edaki" as my full name
+    And I enter "chika@example.com" as my email address
+    And I enter "IG8 7AD" as my postcode
+    And I enter a date of birth for someone who turns 16 today
+    And I submit the application
+    Then I see the confirmation page
+
+  @story-3
+  Scenario: Rejecting someone the day before their 16th birthday
+    When I enter "Chika Edaki" as my full name
+    And I enter "chika@example.com" as my email address
+    And I enter "IG8 7AD" as my postcode
+    And I enter a date of birth for someone who turns 16 tomorrow
+    And I submit the application
+    Then I see the error "You must be 16 or over to apply"
+    And I do not see the confirmation page
+
+  @story-3
+  Scenario: Rejecting a date that does not exist
+    When I enter "Chika Edaki" as my full name
+    And I enter "chika@example.com" as my email address
+    And I enter "IG8 7AD" as my postcode
+    And I enter "31/02/2000" as my date of birth
+    And I submit the application
+    Then I see the error "Date of birth must be a real date"
+    And I do not see the confirmation page
