@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Apply for a library card</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">Library card demo service</div>
+    </header>
+
+    <main class="container">
+      <div id="error-summary" class="error-summary" role="alert" hidden>
+        <h2>There is a problem</h2>
+        <ul id="error-list"></ul>
+      </div>
+
+      <form id="application-form" method="post" novalidate>
+        <h1>Apply for a library card</h1>
+
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="postcode">Postcode</label>
+          <input id="postcode" class="input-short" name="postcode" type="text" autocomplete="postal-code">
+        </div>
+
+        <button type="submit">Submit application</button>
+      </form>
+
+      <section id="confirmation" class="confirmation" hidden>
+        <h1>Application complete</h1>
+        <p>Your reference number<br><strong id="reference"></strong></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        A demo project for practising testing. Nothing you enter is stored or sent anywhere.
+      </div>
+    </footer>
+  </body>
+</html>

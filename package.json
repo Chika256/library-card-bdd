@@ -1,0 +1,14 @@
+{
+  "name": "library-card-bdd",
+  "version": "1.0.0",
+  "description": "GOV.UK-style form tested with Playwright and Cucumber (BDD), run in GitHub Actions",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "bddgen && playwright test"
+  }
+}
