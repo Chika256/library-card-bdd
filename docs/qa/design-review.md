@@ -27,3 +27,10 @@ This is a "three amigos"-style review: it looks at the design from the business,
 
 - **All checks run in the browser**, using the device's own clock. Someone could get around the age check by changing their clock. A real service must repeat every check on the server.
 - **The form needs JavaScript.** Without it, submitting shows an error page. The form uses `method="post"` so that personal details never end up in the web address.
+
+## What changed later
+
+Two decisions turned out to be incomplete when the form was explored. The table above is left as it was written.
+
+- **Decision 8, postcodes:** extra spaces, hyphens, dashes, brackets and full stops are now accepted too ([#5](https://github.com/Chika256/library-card-bdd/issues/5)).
+- **Not asked at all:** there was no oldest age. Dates 120 or more years ago are now refused ([#7](https://github.com/Chika256/library-card-bdd/issues/7)).
