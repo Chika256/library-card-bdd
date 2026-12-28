@@ -93,6 +93,15 @@ describe('date of birth', () => {
     assert.deepEqual(messagesForDate('1/1/2030'), ['You must be 16 or over to apply']);
   });
 
+  // Bug #7: there was no oldest age, so 1098 was accepted
+  it('accepts someone who turns 120 tomorrow', () => {
+    assert.deepEqual(messagesForDate('16/6/1906'), []);
+  });
+
+  it('rejects someone who would be 120 today', () => {
+    assert.deepEqual(messagesForDate('15/6/1906'), ['Date of birth must be in the last 120 years']);
+  });
+
   it('works for someone born on 29 February', () => {
     assert.deepEqual(messagesForDate('29/2/2012', new Date(2028, 1, 28)), ['You must be 16 or over to apply']);
     assert.deepEqual(messagesForDate('29/2/2012', new Date(2028, 1, 29)), []);
