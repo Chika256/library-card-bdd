@@ -91,7 +91,16 @@ describe('postcode', () => {
     it(`accepts ${postcode}`, () => assert.deepEqual(messagesFor({ postcode }), []));
   }
 
-  for (const postcode of ['12345', 'IG8', 'IG8 7A', 'IG8 7ADX', 'I G8 7AD', '90210-1234']) {
+  // Extra spaces and punctuation, often picked up by pasting an address (bug #5)
+  for (const postcode of ['IG8  7AD', 'I G8 7AD', 'IG8\u00a07AD', 'IG8-7AD', 'IG8–7AD', '(IG8 7AD)', 'IG8 7AD.']) {
+    it(`accepts ${JSON.stringify(postcode)}`, () => assert.deepEqual(messagesFor({ postcode }), []));
+  }
+
+  it('treats a postcode made only of punctuation as missing', () => {
+    assert.deepEqual(messagesFor({ postcode: ' - ' }), ['Enter your postcode']);
+  });
+
+  for (const postcode of ['12345', 'IG8', 'IG8 7A', 'IG8 7ADX', 'IG8/7AD', '90210-1234']) {
     it(`rejects ${postcode}`, () =>
       assert.deepEqual(messagesFor({ postcode }), ['Enter a real UK postcode']));
   }

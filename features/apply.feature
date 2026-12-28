@@ -24,6 +24,21 @@ Feature: Apply for a library card
     And I see the error "Enter your postcode"
     And I see the error "Enter your date of birth"
 
+  @story-1 @bug-5
+  Scenario Outline: Accepting a valid postcode however it is spaced
+    When I enter "Chika Edaki" as my full name
+    And I enter "chika@example.com" as my email address
+    And I enter "<postcode>" as my postcode
+    And I enter a date of birth for someone aged 25
+    And I submit the application
+    Then I see the confirmation page
+
+    Examples:
+      | postcode |
+      | IG87AD   |
+      | IG8  7AD |
+      | IG8-7AD  |
+
   @story-2
   Scenario Outline: Rejecting invalid details
     When I enter "Chika Edaki" as my full name

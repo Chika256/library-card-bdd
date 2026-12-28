@@ -9,7 +9,9 @@ function isEmail(text) {
   return rest.length === 0 && EMAIL_NAME.test(name) && EMAIL_DOMAIN.test(domain ?? '');
 }
 
-const POSTCODE_FORMAT = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
+const POSTCODE_FORMAT = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/i;
+// Spaces, hyphens, dashes, brackets and full stops do not change which postcode it is.
+const POSTCODE_PUNCTUATION = /[\s\-–—().]/g;
 const MINIMUM_AGE = 16;
 const AGE_LIMIT = 120; // catches mistyped years, such as 1098 for 1998
 
@@ -45,7 +47,7 @@ export function validate(values, today = new Date()) {
   const errors = [];
   const fullName = values.fullName.trim();
   const email = values.email.trim();
-  const postcode = values.postcode.trim();
+  const postcode = values.postcode.replace(POSTCODE_PUNCTUATION, '');
   const day = values.dobDay.trim();
   const month = values.dobMonth.trim();
   const year = values.dobYear.trim();
