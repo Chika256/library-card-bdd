@@ -35,9 +35,11 @@ Feature: Apply for a library card
     And I do not see the confirmation page
 
     Examples:
-      | email             | postcode | error                                        |
-      | not-an-email      | IG8 7AD  | Enter an email address in the correct format |
-      | chika@example.com | 12345    | Enter a real UK postcode                     |
+      | email              | postcode | error                                        |
+      | not-an-email       | IG8 7AD  | Enter an email address in the correct format |
+      | chika@example..com | IG8 7AD  | Enter an email address in the correct format |
+      | chika@example.com, | IG8 7AD  | Enter an email address in the correct format |
+      | chika@example.com  | 12345    | Enter a real UK postcode                     |
 
   @story-3
   Scenario: Rejecting applicants under 16
