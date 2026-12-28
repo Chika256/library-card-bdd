@@ -6,6 +6,8 @@ A small GOV.UK-style form for applying for a library card, with a browser test s
 
 This is a practice project. It has no connection to GOV.UK or any library, and nothing entered in the form is stored or sent.
 
+![The form after a failed submit, with a box listing each error and a message next to each field](portfolio/library-card-bdd.png)
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 22 or later.
@@ -75,3 +77,7 @@ The most useful result came from exploratory testing. Every scenario was passing
 - Add performance tests, and agree with the team how fast the page has to be.
 - Widen the cross-browser testing to real phones, which behave differently from desktop browsers.
 - Have a second person review each pull request, and hold the design review as a real conversation between business, development and testing.
+
+## Licence
+
+[MIT](LICENSE)

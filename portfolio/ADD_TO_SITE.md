@@ -1,0 +1,3 @@
+- `portfolio/library-card-bdd.md` -> `Chika256.github.io/src/content/projects/library-card-bdd.md`
+- `portfolio/library-card-bdd.png` -> `Chika256.github.io/src/assets/projects/library-card-bdd.png`
+- then commit and push the portfolio repo.
