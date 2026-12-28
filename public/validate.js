@@ -13,6 +13,7 @@ const POSTCODE_FORMAT = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/i;
 // Spaces, hyphens, dashes, brackets and full stops do not change which postcode it is.
 const POSTCODE_PUNCTUATION = /[\s\-–—().]/g;
 const MINIMUM_AGE = 16;
+const AGE_LIMIT = 120; // catches mistyped years, such as 1098 for 1998
 
 // Returns the date, or null if it does not exist (for example 31 February).
 function parseDate(day, month, year) {
@@ -75,6 +76,8 @@ export function validate(values, today = new Date()) {
       errors.push({ field: 'dateOfBirth', message: 'Date of birth must be a real date' });
     } else if (ageOn(today, dateOfBirth) < MINIMUM_AGE) {
       errors.push({ field: 'dateOfBirth', message: 'You must be 16 or over to apply' });
+    } else if (ageOn(today, dateOfBirth) >= AGE_LIMIT) {
+      errors.push({ field: 'dateOfBirth', message: 'Date of birth must be in the last 120 years' });
     }
   }
 
