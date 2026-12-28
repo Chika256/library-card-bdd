@@ -79,3 +79,13 @@ Feature: Apply for a library card
     And I submit the application
     Then I see the error "Date of birth must be a real date"
     And I do not see the confirmation page
+
+  @story-3 @bug-7
+  Scenario: Rejecting a mistyped year of birth
+    When I enter "Chika Edaki" as my full name
+    And I enter "chika@example.com" as my email address
+    And I enter "IG8 7AD" as my postcode
+    And I enter "27/03/1098" as my date of birth
+    And I submit the application
+    Then I see the error "Date of birth must be in the last 120 years"
+    And I do not see the confirmation page
