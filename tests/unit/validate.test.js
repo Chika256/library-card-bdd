@@ -58,6 +58,27 @@ describe('email address', () => {
     it(`accepts ${email}`, () => assert.deepEqual(messagesFor({ email }), []));
   }
 
+  for (const email of ["o'brien@example.com", 'a_b-c@my-library.org', 'jos\u00e9@ex\u00e4mple.com', 'a@xn--exmple-cua.com']) {
+    it(`accepts ${email}`, () => assert.deepEqual(messagesFor({ email }), []));
+  }
+
+  // Typing mistakes that used to be accepted (bug #6)
+  for (const email of [
+    'test@example..com',
+    'test@example.com,',
+    'test@example.com.',
+    '.test@example.com',
+    'te..st@example.com',
+    'te,st@example.com',
+    '<test@example.com>',
+    'test@-example.com',
+    'test@.example.com',
+    'test@example.c',
+  ]) {
+    it(`rejects ${email}`, () =>
+      assert.deepEqual(messagesFor({ email }), ['Enter an email address in the correct format']));
+  }
+
   for (const email of ['not-an-email', 'chika@', '@example.com', 'chika@example', 'chi ka@example.com', 'a@b@example.com']) {
     it(`rejects ${email}`, () =>
       assert.deepEqual(messagesFor({ email }), ['Enter an email address in the correct format']));
