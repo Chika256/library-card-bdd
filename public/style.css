@@ -141,8 +141,35 @@ button:focus {
 
 .error-summary li {
   margin-bottom: 0.3rem;
+}
+
+.error-summary a {
   color: #d4351c;
   font-weight: bold;
+}
+
+.error-summary:focus,
+.error-summary a:focus {
+  outline: 3px solid #ffdd00;
+}
+
+.error-summary a:focus {
+  color: #0b0c0c;
+  background: #ffdd00;
+}
+
+.error-message {
+  margin: 0 0 0.3rem;
+  color: #d4351c;
+  font-weight: bold;
+}
+
+input[aria-invalid="true"] {
+  border-color: #d4351c;
+}
+
+.confirmation h1:focus {
+  outline: none;
 }
 
 .confirmation {
