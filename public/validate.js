@@ -1,7 +1,9 @@
 // The rules for the form. Used by app.js in the browser and by the unit tests in Node.
 
 const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const POSTCODE_FORMAT = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
+const POSTCODE_FORMAT = /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/i;
+// Spaces, hyphens, dashes, brackets and full stops do not change which postcode it is.
+const POSTCODE_PUNCTUATION = /[\s\-–—().]/g;
 const MINIMUM_AGE = 16;
 
 // Returns the date, or null if it does not exist (for example 31 February).
@@ -36,7 +38,7 @@ export function validate(values, today = new Date()) {
   const errors = [];
   const fullName = values.fullName.trim();
   const email = values.email.trim();
-  const postcode = values.postcode.trim();
+  const postcode = values.postcode.replace(POSTCODE_PUNCTUATION, '');
   const day = values.dobDay.trim();
   const month = values.dobMonth.trim();
   const year = values.dobYear.trim();
