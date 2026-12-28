@@ -12,7 +12,7 @@ const FIELDS = {
   fullName: { inputs: ['full-name'], message: 'full-name-error' },
   email: { inputs: ['email'], message: 'email-error' },
   postcode: { inputs: ['postcode'], message: 'postcode-error' },
-  dateOfBirth: { inputs: ['dob-day', 'dob-month', 'dob-year'], message: 'dob-error', hint: 'dob-hint' },
+  dateOfBirth: { inputs: ['dob-day', 'dob-month', 'dob-year'], message: 'dob-error' },
 };
 
 function createReference() {
@@ -30,14 +30,13 @@ function setFieldError(fieldName, text) {
   message.textContent = text ?? '';
   message.hidden = !text;
 
-  const describedBy = [field.hint, text && field.message].filter(Boolean).join(' ');
-  if (describedBy) {
-    inputs[0].setAttribute('aria-describedby', describedBy);
-  } else {
-    inputs[0].removeAttribute('aria-describedby');
-  }
   for (const input of inputs) {
     input.setAttribute('aria-invalid', String(Boolean(text)));
+    if (text) {
+      input.setAttribute('aria-describedby', field.message);
+    } else {
+      input.removeAttribute('aria-describedby');
+    }
   }
 }
 
