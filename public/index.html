@@ -36,6 +36,25 @@
           <input id="postcode" class="input-short" name="postcode" type="text" autocomplete="postal-code">
         </div>
 
+        <fieldset class="field">
+          <legend>Date of birth</legend>
+          <div class="hint" id="dob-hint">For example, 27 3 1998</div>
+          <div class="date-parts">
+            <div>
+              <label for="dob-day">Day</label>
+              <input id="dob-day" class="input-2" name="dobDay" type="text" inputmode="numeric" autocomplete="bday-day" aria-describedby="dob-hint">
+            </div>
+            <div>
+              <label for="dob-month">Month</label>
+              <input id="dob-month" class="input-2" name="dobMonth" type="text" inputmode="numeric" autocomplete="bday-month">
+            </div>
+            <div>
+              <label for="dob-year">Year</label>
+              <input id="dob-year" class="input-4" name="dobYear" type="text" inputmode="numeric" autocomplete="bday-year">
+            </div>
+          </div>
+        </fieldset>
+
         <button type="submit">Submit application</button>
       </form>
 
