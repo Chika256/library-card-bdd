@@ -1,6 +1,14 @@
 // The rules for the form. Used by app.js in the browser and by the unit tests in Node.
 
-const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Words joined by single dots, then @, then a domain. Letters can have accents.
+const EMAIL_NAME = /^[\p{L}\p{N}!#$%&'*+/=?^_`{|}~-]+(\.[\p{L}\p{N}!#$%&'*+/=?^_`{|}~-]+)*$/u;
+const EMAIL_DOMAIN = /^([\p{L}\p{N}]([\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}[\p{L}\p{N}-]*[\p{L}\p{N}]$/u;
+
+function isEmail(text) {
+  const [name, domain, ...rest] = text.split('@');
+  return rest.length === 0 && EMAIL_NAME.test(name) && EMAIL_DOMAIN.test(domain ?? '');
+}
+
 const POSTCODE_FORMAT = /^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i;
 const MINIMUM_AGE = 16;
 
@@ -47,7 +55,7 @@ export function validate(values, today = new Date()) {
 
   if (!email) {
     errors.push({ field: 'email', message: 'Enter your email address' });
-  } else if (!EMAIL_FORMAT.test(email)) {
+  } else if (!isEmail(email)) {
     errors.push({ field: 'email', message: 'Enter an email address in the correct format' });
   }
 
