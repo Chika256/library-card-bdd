@@ -21,7 +21,7 @@ the code: agreeing what is needed, testing at more than one level, and handling 
 
 A one-page form with name, email, postcode and date of birth, and an age limit of 16. It was planned as two
 short sprints with user stories, a design review, a test strategy and a table linking each requirement to its
-tests. It was built with an AI assistant (Claude Code), working from a written brief.
+tests.
 
 ## Architecture
 

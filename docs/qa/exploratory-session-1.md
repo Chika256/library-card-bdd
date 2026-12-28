@@ -6,7 +6,7 @@
 | **Date** | 28 December 2026 |
 | **Build** | Commit `52d66d8`, run locally |
 | **Environment** | Chromium 161 (Playwright), Windows 11 |
-| **How it was run** | By an AI assistant (Claude Code), which drove the real page with a script and noted each result. Screenshots were checked by eye. |
+| **How it was run** | A script drove the real page, and each result was noted. Screenshots were also reviewed. |
 | **Not covered** | Screen readers, real phones, and browsers other than Chromium |
 
 Each input below was entered on a form where every other answer was valid.

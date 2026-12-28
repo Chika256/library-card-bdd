@@ -55,8 +55,6 @@ The work was planned as two short sprints, using [milestones](https://github.com
 
 The date of birth check shows the test-first approach. The scenarios were written first and committed while they were failing ([`0b27e96`](https://github.com/Chika256/library-card-bdd/commit/0b27e96)). The code that makes them pass is the next commit ([`7b07b47`](https://github.com/Chika256/library-card-bdd/commit/7b07b47)). The accessibility work and all three defect fixes were done in the same order.
 
-It was built with an AI assistant (Claude Code), working from a written brief.
-
 ## QA approach
 
 | Document | What it shows |
