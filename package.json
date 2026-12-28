@@ -10,5 +10,9 @@
   "scripts": {
     "start": "node server.js",
     "test": "bddgen && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "playwright-bdd": "^10.0.0"
   }
 }
