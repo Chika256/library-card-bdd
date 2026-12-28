@@ -15,6 +15,7 @@ A one-page form for a library card. The people who matter most are residents who
 | Unit | Every rule and edge case in `validate.js` | Node's built-in test runner | Every push and pull request |
 | BDD browser tests | Each acceptance criterion, as a user would meet it | Playwright with playwright-bdd | Every push and pull request, in three browsers |
 | Accessibility | WCAG 2.2 A and AA rules on the form, error and confirmation states | axe-core | Every push and pull request, in three browsers |
+| Screen reader | What is announced, and when | NVDA with Chrome, and written notes | When the form or its errors change |
 | Exploratory | What nobody thought to write down | A charter and notes | Once per sprint, before release |
 
 Most checks are unit tests because they run in well under a second. Browser tests are kept for what only a browser can show: that the page, the rules and the focus work together.
@@ -24,7 +25,7 @@ Most checks are unit tests because they run in well under a second. Browser test
 | Risk | Likelihood | Impact | How it is tested |
 |---|---|---|---|
 | A valid postcode is refused, so a real user is blocked | Medium | High | Unit tests for every standard format and for odd spacing, plus `@bug-5` scenarios |
-| Errors are not announced to screen reader users | Medium | High | Scenarios check that focus moves to the summary and that each field is linked to its error. Still needs a manual check with a screen reader |
+| Errors are not announced to screen reader users | Medium | High | Scenarios check that focus moves to the summary and that each field is linked to its error. Checked with NVDA in [screen reader session 1](screen-reader-session-1.md) |
 | Someone under 16 is accepted | Low | High | Scenarios for the day of and the day before a 16th birthday, plus unit tests for leap years |
 | Someone who is 16 today is refused | Medium | Medium | The same birthday scenarios |
 | An email typing mistake is accepted, so the user hears nothing | Medium | Medium | Unit tests for common mistakes. A mistake that is still a valid address, such as `gmial.com`, cannot be caught this way |

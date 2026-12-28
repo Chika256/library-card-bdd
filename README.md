@@ -53,7 +53,7 @@ npx playwright show-report
 
 The work was planned as two short sprints, using [milestones](https://github.com/Chika256/library-card-bdd/milestones?state=all) and [user stories](https://github.com/Chika256/library-card-bdd/issues?q=label%3Auser-story).
 
-The date of birth check shows the test-first approach. The scenarios were written first and committed while they were failing ([`0b27e96`](https://github.com/Chika256/library-card-bdd/commit/0b27e96)). The code that makes them pass is the next commit ([`7b07b47`](https://github.com/Chika256/library-card-bdd/commit/7b07b47)). The accessibility work and all three defect fixes were done in the same order.
+The date of birth check shows the test-first approach. The scenarios were written first and committed while they were failing ([`0b27e96`](https://github.com/Chika256/library-card-bdd/commit/0b27e96)). The code that makes them pass is the next commit ([`7b07b47`](https://github.com/Chika256/library-card-bdd/commit/7b07b47)). The accessibility work and all four defect fixes were done in the same order.
 
 ## QA approach
 
@@ -63,14 +63,15 @@ The date of birth check shows the test-first approach. The scenarios were writte
 | [Design review](docs/qa/design-review.md) | Questions settled before Sprint 2 was built |
 | [Traceability](docs/qa/traceability.md) | Which test covers each acceptance criterion, and the gaps |
 | [Exploratory session 1](docs/qa/exploratory-session-1.md) | The unusual input that was tried, and what it found |
-| [Defect log](docs/qa/defect-log.md) | Three defects, each with an issue, a failing test and a pull request |
+| [Screen reader session 1](docs/qa/screen-reader-session-1.md) | What NVDA announced on each journey, and what it found |
+| [Defect log](docs/qa/defect-log.md) | Four defects, each with an issue, a failing test and a pull request |
 | [Contributing guide](CONTRIBUTING.md) | The workflow from story to review |
 
-The most useful result came from exploratory testing. Every scenario was passing when the session found that a valid postcode with two spaces in it was refused ([#5](https://github.com/Chika256/library-card-bdd/issues/5)).
+The most useful result came from exploratory testing. Every scenario was passing when the session found that a valid postcode with two spaces in it was refused ([#5](https://github.com/Chika256/library-card-bdd/issues/5)). Later, NVDA showed that two of the three date boxes said "invalid entry" without saying why ([#11](https://github.com/Chika256/library-card-bdd/issues/11)), which the automated accessibility checks had not picked up.
 
 ## What I would do next in a real team
 
-- Test with a screen reader and with people who use one. Automated checks find only some accessibility problems.
+- Test with people who use a screen reader, and with VoiceOver as well as NVDA. A scripted session shows what is announced, not how easy the form is to use.
 - Repeat every check on a server, and add contract tests for the API between the form and the server.
 - Add performance tests, and agree with the team how fast the page has to be.
 - Widen the cross-browser testing to real phones, which behave differently from desktop browsers.
